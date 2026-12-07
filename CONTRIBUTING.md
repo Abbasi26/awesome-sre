@@ -14,3 +14,18 @@ Please ensure your pull request adheres to the following guidelines:
 - Make sure your text editor is set to remove trailing whitespace.
 
 Thank you for your contributions!
+
+## Offline duplicate check
+
+The pull-request check compares the README against the contribution's base. It
+flags increases in repeated primary HTTP(S) links in list bullets and accepts
+unchanged legacy duplicates. It does not fetch URLs or guarantee reachability,
+and ignores secondary links, reference links and fenced examples. To run it
+locally after fetching your base branch:
+
+```sh
+baseline="$(mktemp)"
+trap 'rm -f "$baseline"' EXIT
+git show origin/master:README.md > "$baseline"
+python3 scripts/list_lint.py "$baseline" README.md
+```
